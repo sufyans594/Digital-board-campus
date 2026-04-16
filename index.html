@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusBoard | Digital Notice Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --primary: #9061F9;
+            --primary-dark: #7c3aed;
+            --primary-light: #f3f4ff;
+            --accent: #ff4d94;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --white: #ffffff;
+            --border: #e2e8f0; /* Added missing variable */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+
+        body { 
+            background: #fdfdff; 
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        /* Animated Background Orbs */
+        .orb {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.4;
+            animation: float 20s infinite alternate;
+        }
+        .orb-1 { background: #d8b4fe; top: -100px; right: -100px; }
+        .orb-2 { background: #fee2e2; bottom: -100px; left: -100px; animation-delay: -5s; }
+
+        @keyframes float {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 100px); }
+        }
+
+        /* Navbar Enhancement */
+        .navbar {
+            padding: 1.2rem 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.5);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo { 
+            font-weight: 800; 
+            font-size: 1.4rem; 
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo-icon {
+            background: var(--primary);
+            color: white;
+            padding: 8px; /* Adjusted for icon */
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 700;
+            font-size: 0.9rem;
+            padding: 10px 24px;
+            border-radius: 50px;
+            transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid var(--border);
+        }
+
+        .nav-links a:hover { 
+            background: var(--text-main); 
+            color: white; 
+            transform: scale(1.05);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 120px 10% 80px;
+            text-align: center;
+            max-width: 1100px;
+            margin: 0 auto;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .badge {
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(144, 97, 249, 0.2);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 4.8rem);
+            font-weight: 800;
+            line-height: 1.05;
+            margin-bottom: 1.5rem;
+            letter-spacing: -3px;
+            color: var(--text-main);
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+            line-height: 1.6;
+            max-width: 750px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons { display: flex; gap: 15px; justify-content: center; align-items: center; }
+
+        /* Modern Button Styling */
+        .btn {
+            padding: 18px 40px;
+            border-radius: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-decoration: none;
+            font-size: 1.1rem;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-purple { 
+            background: var(--primary); 
+            color: white; 
+            box-shadow: 0 20px 40px -10px rgba(144, 97, 249, 0.4);
+        }
+
+        .btn-purple:hover { 
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(144, 97, 249, 0.6);
+        }
+
+        .btn-outline { 
+            background: rgba(255,255,255,0.5); 
+            color: var(--text-main); 
+            border: 1px solid var(--border);
+            backdrop-filter: blur(5px);
+        }
+
+        .btn-outline:hover { 
+            background: var(--white);
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        /* Floating Stats/Features Section */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            padding: 60px 10%;
+            margin-top: 20px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 40px;
+            border-radius: 24px;
+            border: 1px solid var(--border);
+            transition: 0.3s;
+            text-align: left;
+        }
+
+        .feature-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px -15px rgba(0,0,0,0.05);
+        }
+
+        .icon-box {
+            width: 50px;
+            height: 50px;
+            background: var(--primary-light);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .footer {
+            margin-top: 80px;
+            padding: 40px 10%;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+        }
+
+        .footer-links a {
+            margin-left: 25px;
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero { padding-top: 80px; }
+            .hero-buttons { flex-direction: column; }
+            .btn { width: 100%; justify-content: center; }
+            .footer { flex-direction: column; gap: 20px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <nav class="navbar">
+        <div class="logo">
+            <span class="logo-icon"><i data-lucide="layout-dashboard" size="20"></i></span> CAMPUSBOARD
+        </div>
+        <div class="nav-links">
+            <a href="login.php">Admin Login</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="badge">
+            <i data-lucide="sparkles" size="16"></i> 
+            New: 2026 Academic Calendar Updated
+        </div>
+        <h1>Streamline Your <span>Campus Life.</span></h1>
+        <p>The all-in-one digital hub for smart announcements, real-time alerts, and seamless student-admin communication.</p>
+        
+        <div class="hero-buttons">
+            <a href="student_dashboard.php" class="btn btn-purple">
+                Enter Student Portal <i data-lucide="arrow-right" size="20"></i>
+            </a>
+            <a href="signup.php" class="btn btn-outline">
+                Register Admin Account
+            </a>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="feature-card">
+            <div class="icon-box"><i data-lucide="megaphone"></i></div>
+            <h3>Smart Notices</h3>
+            <p style="color: var(--text-muted); margin-top: 10px;">Get updates instantly without checking physical boards.</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon-box"><i data-lucide="calendar"></i></div>
+            <h3>Event Tracking</h3>
+            <p style="color: var(--text-muted); margin-top: 10px;">Sync campus workshops and events directly to your device.</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon-box"><i data-lucide="shield-check"></i></div>
+            <h3>Secure Access</h3>
+            <p style="color: var(--text-muted); margin-top: 10px;">Verified admin accounts ensure information is always authentic.</p>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div>© 2026 CampusBoard Hub. Built for Excellence.</div>
+        <div class="footer-links">
+            <a href="terms.php">Terms</a>
+            <a href="privacy.php">Privacy</a>
+            <a href="support.php">Support</a>
+        </div>
+    </footer>
+
+    <script>
+      lucide.createIcons();
+    </script>
+</body>
+</html>
